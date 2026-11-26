@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Quiz Application</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #10172a, #241b46);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 650px;
+            padding: 50px 35px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .icon {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #c5c5d8;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            outline: none;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #7955ed;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #6240d0;
+            transform: translateY(-2px);
+        }
+
+        .features {
+            margin-top: 30px;
+            color: #c5c5d8;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #9999b5;
+            font-size: 12px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="icon">🧠</div>
+
+        <h1>Smart Quiz Application</h1>
+
+        <p class="description">
+            Challenge yourself, test your knowledge,
+            and compete for the top position on the leaderboard!
+        </p>
+
+        <!-- Player Name Form -->
+
+        <form action="/start" method="post">
+
+            <input
+                type="text"
+                name="playerName"
+                placeholder="Enter your name"
+                required
+                maxlength="30">
+
+            <button type="submit">
+                Start Quiz →
+            </button>
+
+        </form>
+
+        <div style="margin-top: 20px;">
+    <a href="/leaderboard"
+       style="color: #a5b4fc; text-decoration: none; font-weight: bold;">
+        🏆 View Leaderboard
+    </a>
+</div>
+
+        <!-- Features -->
+
+        <div class="features">
+
+            ⏱️ Timed Questions &nbsp; | &nbsp;
+            🎯 Multiple Choice<br>
+
+            🏆 Score Tracking &nbsp; | &nbsp;
+            📊 Leaderboard
+
+        </div>
+
+        <footer>
+            Powered by Java & Spring Boot
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Instructions | Smart Quiz</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #312e81);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(255,255,255,0.08);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .instruction {
+            padding: 15px;
+            margin-bottom: 12px;
+            background: rgba(255,255,255,0.07);
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        .start-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .start-button:hover {
+            background: #4f46e5;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📋 Quiz Instructions</h1>
+
+    <p class="subtitle">
+        Please read the instructions before starting.
+    </p>
+
+    <div class="instruction">
+        📝 Total Questions: 10
+    </div>
+
+    <div class="instruction">
+        ⏱️ Time Limit: 30 seconds per question
+    </div>
+
+    <div class="instruction">
+        🎯 Each question contains 4 multiple-choice options.
+    </div>
+
+    <div class="instruction">
+        🔀 Questions are randomly selected from a bank of 50 questions.
+    </div>
+
+    <div class="instruction">
+        🏆 Your score and percentage are calculated automatically.
+    </div>
+
+    <div class="instruction">
+        ⚠️ Once submitted, an answer cannot be changed.
+    </div>
+
+    <form action="/begin" method="post">
+        <button type="submit" class="start-button">
+            Start Quiz →
+        </button>
+    </form>
+
+    <a href="/" class="back">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

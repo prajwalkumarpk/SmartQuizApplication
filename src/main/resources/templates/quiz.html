@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Quiz - Quiz</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #10172a, #241b46);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .quiz-container {
+            width: 100%;
+            max-width: 750px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .header h2 {
+            font-size: 22px;
+        }
+
+        .timer {
+            background: #7955ed;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .progress {
+            color: #c5c5d8;
+            margin-bottom: 15px;
+        }
+
+        .question {
+            font-size: 24px;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            display: block;
+            padding: 17px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #eeeeff;
+        }
+
+        .option:hover {
+            background: rgba(121, 85, 237, 0.25);
+            border-color: #7955ed;
+        }
+
+        .option input {
+            margin-right: 12px;
+            accent-color: #7955ed;
+        }
+
+        .next-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            background: #7955ed;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .next-btn:hover {
+            background: #6240d0;
+        }
+
+        .next-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 500px) {
+            .quiz-container {
+                padding: 22px;
+            }
+
+            .question {
+                font-size: 20px;
+            }
+
+            .header h2 {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+    <div class="header">
+
+        <h2>🧠 Smart Quiz</h2>
+
+        <div class="timer">
+            ⏱️ <span id="time">30</span>s
+        </div>
+
+    </div>
+
+    <p class="progress">
+        Question
+        <span th:text="${questionNumber}"></span>
+        /
+        <span th:text="${totalQuestions}"></span>
+    </p>
+
+    <h3 class="question" th:text="${question.question}">
+        Question appears here
+    </h3>
+
+    <form action="/answer" method="post" id="quizForm">
+
+        <input type="hidden" name="answer" id="selectedAnswer" value="0">
+
+        <label class="option"
+               th:each="option, stat : ${options}">
+
+            <input
+                type="radio"
+                name="choice"
+                th:value="${stat.count}"
+                onclick="selectAnswer(this.value)">
+
+            <span th:text="${option}"></span>
+
+        </label>
+
+        <button type="submit" class="next-btn" id="nextButton">
+            Submit Answer →
+        </button>
+
+    </form>
+
+</div>
+
+<script>
+
+    let timeLeft = 30;
+
+    const timerDisplay = document.getElementById("time");
+    const form = document.getElementById("quizForm");
+    const nextButton = document.getElementById("nextButton");
+
+    function selectAnswer(value) {
+        document.getElementById("selectedAnswer").value = value;
+    }
+
+    const countdown = setInterval(function() {
+
+        timeLeft--;
+
+        timerDisplay.textContent = timeLeft;
+
+        if (timeLeft <= 0) {
+
+            clearInterval(countdown);
+
+            nextButton.disabled = true;
+
+            form.submit();
+        }
+
+    }, 1000);
+
+    form.addEventListener("submit", function() {
+        clearInterval(countdown);
+    });
+
+</script>
+
+</body>
+</html>

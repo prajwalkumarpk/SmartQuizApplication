@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Leaderboard | Smart Quiz</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #312e81);
+            color: white;
+            min-height: 100vh;
+            padding: 40px 15px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: rgba(255,255,255,0.08);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        th, td {
+            padding: 16px 12px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        th {
+            background: #4f46e5;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255,255,255,0.05);
+        }
+
+        tr:hover {
+            background: rgba(129,140,248,0.2);
+        }
+
+        .rank {
+            font-weight: bold;
+            color: #facc15;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #cbd5e1;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .buttons a {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 8px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            background: #4f46e5;
+        }
+
+        .buttons a:hover {
+            background: #6366f1;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                padding: 18px 10px;
+            }
+
+            th, td {
+                padding: 11px 5px;
+                font-size: 12px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🏆 Leaderboard</h1>
+
+    <p class="subtitle">
+        Smart Quiz - Top Player Rankings
+    </p>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Score</th>
+                <th>Percentage</th>
+                <th>Date & Time</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="player, status : ${leaderboard}">
+
+                <td class="rank"
+    th:text="${status.count == 1 ? '🥇' : (status.count == 2 ? '🥈' : (status.count == 3 ? '🥉' : status.count))}">
+</td>
+
+                <td th:text="${player[0]}"></td>
+
+                <td th:text="${player[1] + '/' + player[2]}"></td>
+
+                <td th:text="${player[3] + '%'}"></td>
+
+                <td th:text="${player[4]}"></td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(leaderboard)}">
+                <td colspan="5" class="empty">
+                    No scores yet. Be the first to play!
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <div class="buttons">
+
+        <a href="/">🏠 Home</a>
+
+        <a href="/leaderboard">🔄 Refresh</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

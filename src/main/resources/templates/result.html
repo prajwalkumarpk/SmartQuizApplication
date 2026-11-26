@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quiz Result - Smart Quiz</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #10172a, #241b46);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .result-container {
+            width: 100%;
+            max-width: 600px;
+            padding: 45px 35px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .trophy {
+            font-size: 75px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .welcome {
+            color: #c5c5d8;
+            margin-bottom: 30px;
+            font-size: 17px;
+        }
+
+        .score-box {
+            background: rgba(121, 85, 237, 0.15);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .score {
+            font-size: 55px;
+            font-weight: bold;
+            color: #a78bfa;
+            margin-bottom: 12px;
+        }
+
+        .percentage {
+            font-size: 22px;
+            color: #eeeeff;
+        }
+
+        .message {
+            color: #c5c5d8;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .home-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            background: #7955ed;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            background: #6240d0;
+        }
+
+        footer {
+            margin-top: 25px;
+            color: #9999b5;
+            font-size: 12px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="result-container">
+
+        <div class="trophy">🏆</div>
+
+        <h1>Quiz Completed!</h1>
+
+        <p class="welcome">
+            Congratulations,
+            <strong th:text="${playerName}">Player</strong>!
+        </p>
+
+        <div class="score-box">
+
+            <div class="score">
+                <span th:text="${score}">0</span>
+                /
+                <span th:text="${total}">10</span>
+            </div>
+
+            <div class="percentage">
+                <span th:text="${#numbers.formatDecimal(percentage, 1, 2)}">
+                    0.00
+                </span>%
+            </div>
+
+        </div>
+
+        <p class="message">
+            Thank you for participating in the Smart Quiz Application.
+            Keep learning and improving your knowledge!
+        </p>
+
+        <a href="/" class="home-btn">
+            Play Again →
+            <a href="/leaderboard"
+   style="display: inline-block;
+          margin-top: 15px;
+          padding: 12px 25px;
+          background: #4f46e5;
+          color: white;
+          text-decoration: none;
+          border-radius: 8px;">
+    🏆 View Leaderboard
+</a>
+        </a>
+
+        <footer>
+            Powered by Java & Spring Boot
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
